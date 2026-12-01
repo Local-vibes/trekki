@@ -23,3 +23,14 @@ dist-ssr
 *.sw?
 
 .venv
+# Server data
+server/data.json
+server/data.json.tmp
+
+# Env and database
+.env
+.env.*
+!.env.example
+server/data.sqlite
+server/data.sqlite-shm
+server/data.sqlite-wal

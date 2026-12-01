@@ -7,8 +7,9 @@ Try it now on github pages: https://local-vibes.github.io/trekki/
 ## Features
 
 - Effortless, minimalistic task lists—no clutter, just your todos.
-- Local-first: All data is securely stored in your browser via `localStorage`.
-- Total privacy by default: Share your list simply by showing your screen.
+- Two storage modes:
+  - **Local mode** (`VITE_STORAGE_MODE=local`): browser `localStorage`, no auth/backend required. Good for static hosting like GitHub Pages.
+  - **Server mode** (`VITE_STORAGE_MODE=server`, default): Google sign-in and per-user task storage in SQLite.
 - Prefer analog? Instantly print your tasks.
 - Seamlessly export your tasks to Markdown.
 - No AI-assistant bullshit inside the app.
@@ -27,19 +28,42 @@ You need [Bun](https://bun.sh/) installed on your system.
    bun install
    ```
 
-### Development
+### Local mode (static / GitHub Pages)
 
-Start the development server:
+No backend or Google OAuth required. Data is stored in browser `localStorage`.
+
 ```bash
-bun dev
+# development
+VITE_STORAGE_MODE=local bun dev
+
+# static build (e.g. GitHub Pages)
+VITE_STORAGE_MODE=local bun run build --base ./
 ```
 
-### Building for Production
+### Server mode (Google auth + SQLite)
 
-To create a production build:
+1. Create a `.env` file and configure values:
+   ```bash
+   cp .env.example .env
+   ```
+2. Configure Google OAuth credentials in [Google Cloud Console](https://console.cloud.google.com/apis/credentials):
+   - Create an OAuth 2.0 Client ID (Web application).
+   - Add `http://localhost:3001/auth/google/callback` as an authorized redirect URI for local development.
+   - Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `SESSION_SECRET` in `.env`.
+3. Start backend and frontend:
+   ```bash
+   bun run server   # terminal 1, :3001
+   bun dev          # terminal 2, :5173, proxies /api and /auth
+   ```
+
+### Production build (server mode)
+
 ```bash
 bun run build
+bun run start
 ```
+
+`bun run start` serves the API and the built frontend from the same origin.
 
 ## How to use
 
@@ -71,12 +95,24 @@ bun run build
 
 - **Framework**: [React](https://reactjs.org/)
 - **Build Tool**: [Vite](https://vitejs.dev/)
-- **Runtime**: [Bun](https://bun.sh/)
+- **Runtime**: [Bun](https://bun.sh/) / [Node.js](https://nodejs.org/)
 - **Styling**: Vanilla CSS (Custom Design System)
 - **Icons**: [Lucide React](https://lucide.dev/)
+- **Server mode**: [Express](https://expressjs.com/), [Passport](https://www.passportjs.org/) (Google OAuth), [SQLite](https://sqlite.org/) via [better-sqlite3](https://github.com/WiseLibs/better-sqlite3)
 
 ## File Structure
 
-- `src/App.jsx`: Main application logic and state management.
+- `src/App.jsx`: Main application logic and UI state.
+- `src/storage/index.js`: Selects storage adapter from `VITE_STORAGE_MODE`.
+- `src/storage/local.js`: Browser `localStorage` adapter (local mode).
+- `src/storage/server.js`: API/auth adapter (server mode).
 - `src/index.css`: Custom design system and glassmorphism styles.
 - `src/main.jsx`: Application entry point.
+- `server/index.js`: Express backend API, auth, and static file server.
+- `server/auth.js`: Google OAuth / Passport configuration.
+- `server/db.js`: SQLite database setup and per-user state persistence.
+- `server/data.sqlite`: SQLite database (created at runtime, gitignored).
+
+## Documentation
+
+- [Database maintenance](docs/db-maintenance.md) — backup, restore, inspection, reset, and schema notes.

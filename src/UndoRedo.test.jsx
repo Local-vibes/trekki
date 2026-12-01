@@ -8,9 +8,9 @@ describe('Undo/Redo Functionality', () => {
         localStorage.clear()
     })
 
-    test('can undo adding a todo', () => {
+    test('can undo adding a todo', async () => {
         render(<App />)
-        const input = screen.getByPlaceholderText(/What needs to be done\?/i)
+        const input = await screen.findByPlaceholderText(/What needs to be done\?/i)
 
         fireEvent.change(input, { target: { value: 'New Todo' } })
         fireEvent.submit(input)
@@ -23,9 +23,9 @@ describe('Undo/Redo Functionality', () => {
         expect(screen.queryByText('New Todo')).toBeNull()
     })
 
-    test('can redo an undone addition', () => {
+    test('can redo an undone addition', async () => {
         render(<App />)
-        const input = screen.getByPlaceholderText(/What needs to be done\?/i)
+        const input = await screen.findByPlaceholderText(/What needs to be done\?/i)
 
         fireEvent.change(input, { target: { value: 'New Todo' } })
         fireEvent.submit(input)
@@ -39,9 +39,9 @@ describe('Undo/Redo Functionality', () => {
         expect(screen.getByText('New Todo')).toBeDefined()
     })
 
-    test('can undo deleting a todo', () => {
+    test('can undo deleting a todo', async () => {
         render(<App />)
-        const input = screen.getByPlaceholderText(/What needs to be done\?/i)
+        const input = await screen.findByPlaceholderText(/What needs to be done\?/i)
 
         fireEvent.change(input, { target: { value: 'Todo to Delete' } })
         fireEvent.submit(input)
@@ -59,9 +59,9 @@ describe('Undo/Redo Functionality', () => {
         expect(screen.getByText('Todo to Delete')).toBeDefined()
     })
 
-    test('undo/redo does not trigger when typing in input', () => {
+    test('undo/redo does not trigger when typing in input', async () => {
         render(<App />)
-        const input = screen.getByPlaceholderText(/What needs to be done\?/i)
+        const input = await screen.findByPlaceholderText(/What needs to be done\?/i)
 
         fireEvent.change(input, { target: { value: 'u' } })
         fireEvent.keyDown(input, { key: 'u' })

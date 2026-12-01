@@ -29,17 +29,17 @@ describe('App', () => {
         vi.clearAllMocks();
     });
 
-    it('renders initial empty state', () => {
+    it('renders initial empty state', async () => {
         render(<App />);
         expect(screen.getByText(/Trekki/i)).toBeInTheDocument();
-        expect(screen.getByText(/No tasks yet/i)).toBeInTheDocument();
+        expect(await screen.findByText(/No tasks yet/i)).toBeInTheDocument();
     });
 
     it('allows adding a todo', async () => {
         const user = userEvent.setup();
         render(<App />);
 
-        const input = screen.getByPlaceholderText(/What needs to be done?/i);
+        const input = await screen.findByPlaceholderText(/What needs to be done?/i);
         await user.type(input, 'New Task');
 
         // Find add button - checking by svg or structure
@@ -55,7 +55,7 @@ describe('App', () => {
         render(<App />);
 
         // Add task
-        const input = screen.getByPlaceholderText(/What needs to be done?/i);
+        const input = await screen.findByPlaceholderText(/What needs to be done?/i);
         await user.type(input, 'Task to Edit{enter}');
 
         // Find and click more button
@@ -80,7 +80,7 @@ describe('App', () => {
         render(<App />);
 
         // Add task
-        const input = screen.getByPlaceholderText(/What needs to be done?/i);
+        const input = await screen.findByPlaceholderText(/What needs to be done?/i);
         await user.type(input, 'Task to Delete{enter}');
 
         expect(screen.getByText('Task to Delete')).toBeInTheDocument();
