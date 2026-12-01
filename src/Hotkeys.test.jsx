@@ -33,7 +33,7 @@ describe('Hotkeys', () => {
         render(<App />);
 
         // Add task
-        const input = screen.getByPlaceholderText(/What needs to be done?/i);
+        const input = await screen.findByPlaceholderText(/What needs to be done?/i);
         await user.type(input, 'Task 1{enter}');
         input.blur();
 
@@ -58,7 +58,7 @@ describe('Hotkeys', () => {
         render(<App />);
 
         // Add task
-        const input = screen.getByPlaceholderText(/What needs to be done?/i);
+        const input = await screen.findByPlaceholderText(/What needs to be done?/i);
         await user.type(input, 'Task 2{enter}');
         input.blur();
 
@@ -80,7 +80,7 @@ describe('Hotkeys', () => {
         render(<App />);
 
         // Add task
-        const input = screen.getByPlaceholderText(/What needs to be done?/i);
+        const input = await screen.findByPlaceholderText(/What needs to be done?/i);
         await user.type(input, 'Task 3{enter}');
         input.blur();
 
@@ -114,7 +114,7 @@ describe('Hotkeys', () => {
         render(<App />);
 
         // Input is auto-focused, so we need to blur it first
-        const input = screen.getByPlaceholderText(/What needs to be done?/i);
+        const input = await screen.findByPlaceholderText(/What needs to be done?/i);
         input.blur();
 
         // Press 'h'
@@ -142,7 +142,7 @@ describe('Hotkeys', () => {
         render(<App />);
 
         // Add 2 tasks
-        const input = screen.getByPlaceholderText(/What needs to be done?/i);
+        const input = await screen.findByPlaceholderText(/What needs to be done?/i);
         await user.type(input, 'Task 1{enter}');
         await user.type(input, 'Task 2{enter}');
         input.blur();
@@ -169,7 +169,7 @@ describe('Hotkeys', () => {
         render(<App />);
 
         // Add tasks: Task 1, Task 2 -> Order: [Task 2, Task 1]
-        const input = screen.getByPlaceholderText(/What needs to be done?/i);
+        const input = await screen.findByPlaceholderText(/What needs to be done?/i);
         await user.type(input, 'Task 1{enter}');
         await user.type(input, 'Task 2{enter}');
         input.blur();
@@ -207,7 +207,7 @@ describe('Hotkeys', () => {
         const user = userEvent.setup();
         render(<App />);
 
-        const input = screen.getByPlaceholderText(/What needs to be done?/i);
+        const input = await screen.findByPlaceholderText(/What needs to be done?/i);
 
         // Initial state: auto-focus is on (unless editing, which we aren't)
         // Let's explicitly blur it first

@@ -38,6 +38,8 @@ jobs:
       - name: Install dependencies
         run: bun install
       - name: Generate production build
+        env:
+          VITE_STORAGE_MODE: local
         run: bun run build --base ./
       - name: Setup Pages
         uses: actions/configure-pages@v5
